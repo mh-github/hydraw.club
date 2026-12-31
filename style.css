@@ -1,0 +1,177 @@
+/* HydRAW: the one stylesheet for every page */
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Source Serif 4"; src: url(assets/fonts/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(assets/fonts/source-serif-4-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(assets/fonts/source-serif-4-ext.woff2) format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "Source Serif 4"; src: url(assets/fonts/source-serif-4-ext-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Lato; src: url(assets/fonts/lato-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Lato; src: url(assets/fonts/lato-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Lato; src: url(assets/fonts/lato-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(assets/fonts/cormorant-garamond-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(assets/fonts/cormorant-garamond-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+/* Stands in for Georgia on phones that don't have it */
+@font-face { font-family: Gelasio; src: url(assets/fonts/gelasio-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Gelasio; src: url(assets/fonts/gelasio-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  --body: "Source Serif 4", Georgia, serif;
+  --heading: Georgia, Gelasio, serif;
+  --menu: Lato, Arial, sans-serif;
+  --moonlight: "Cormorant Garamond", Georgia, serif;
+  --link: #741f8a;
+  --gold: #e9c27a;
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: #fff; color: #000; font: 16px/1.656 var(--body); overflow-wrap: break-word; }
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h2 { font: 700 22.67px/1.5 var(--heading); }
+h3 { font: 700 17.33px/1.5 var(--heading); }
+ul { list-style: square; }
+.skip { position: absolute; left: -999px; z-index: 20; padding: 8px 16px; background: #fff; }
+.skip:focus { left: 8px; top: 8px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Header and menu ---------- */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 28px; font-family: var(--menu); color: #fff; transition: background .2s; }
+.site-header a { color: inherit; text-decoration: none; }
+.site-header a:focus-visible, .site-header button:focus-visible { outline-color: currentColor; }
+.brand { display: flex; align-items: center; gap: 16px; font-size: 20px; }
+.brand img { display: block; width: 59px; height: 40px; border: 2px solid #fff; object-fit: cover; }
+.site-header nav ul { list-style: none; margin: 0; padding: 0; }
+.site-header nav > ul { display: flex; gap: 26px; }
+.site-header nav li { position: relative; }
+.site-header nav a { display: block; padding: 16px 0; line-height: 24px; }
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-header nav a[aria-current] { font-weight: 700; }
+.has-years > a::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 11px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.has-years ul { position: absolute; right: 0; top: 48px; width: 160px; padding: 6px 0 !important; background: #1c1c1c; color: #fff; box-shadow: 0 2px 6px #0006; visibility: hidden; opacity: 0; transition: opacity .15s; }
+.has-years:hover ul, .has-years:focus-within ul { visibility: visible; opacity: 1; }
+.site-header .has-years ul a { padding: 3px 24px; line-height: 21px; }
+.menu-button { display: none; padding: 8px 12px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 16px/1.2 var(--menu); cursor: pointer; }
+.scrolled .site-header, .site-header.open { background: #1c1c1c; }
+.light-header .site-header { background: #fff; color: #1c1c1c; box-shadow: 0 1px 0 #ddd; }
+
+/* ---------- Banner at the top of a page ---------- */
+.hero { display: grid; place-content: center; height: 340px; background: linear-gradient(#20202080, #20202080), #353a46 url(assets/img/banner-hydraw.jpg) center / cover; color: #fff; text-align: center; }
+.hero h1 { font: 300 85.33px/1.2 var(--menu); }
+.hero.moonlight { height: 390px; background: #04061f url(assets/img/banner-moonlight-shards.jpg) center / cover; padding-bottom: 20px; }
+.hero.moonlight h1 { font: 400 74.67px/1.37 var(--moonlight); color: #fbeee2; }
+.hero.moonlight p { margin-top: 32px; font: italic 400 32px/1.6 var(--moonlight); color: var(--gold); }
+
+/* ---------- Text pages: Home and Events ---------- */
+.text, .events, .wrap, .anthologies { max-width: 1280px; margin: 0 auto; }
+.text { padding: 0 38px 56px; }
+.text p { margin-bottom: 16px; text-align: justify; }
+.text h2 { margin: 40px 0 14px; }
+.text h3 { margin: 36px 0 12px; }
+.text h2 + h3 { margin-top: 16px; }
+.text ul { margin-bottom: 16px; padding-left: 20px; }
+.text ol { margin-bottom: 16px; padding-left: 40px; }
+.text li { margin-bottom: 14px; line-height: 1.45; }
+.text .note { font-size: 13.33px; }
+.text .years { font-size: 18.67px; text-align: center; word-spacing: 4px; }
+
+/* The five stars between events: <hr class="stars"> */
+.stars { margin: 40px 0; border: 0; text-align: center; color: #8a8f99; line-height: 24px; }
+.stars::before { content: "✦\2002✦\2002✦\2002✦\2002✦"; }
+
+/* ---------- Event years ---------- */
+.events { padding: 8px 30px 56px; }
+.event { display: grid; grid-template-columns: 401fr 558fr; gap: 20px; align-items: start; }
+.event.no-poster { display: block; padding: 0 8px; }
+.event img { display: block; width: 100%; }
+.event h2 { margin: 26px 0 8px; font: 700 16px/1.8 var(--body); }
+.event p { margin-bottom: 11px; line-height: 1.8; text-align: justify; }
+.event ul { margin: 16px 0; padding-left: 20px; }
+.event li { margin-bottom: 14px; line-height: 1.45; }
+
+/* ---------- Moonlight Shards ---------- */
+.wrap { padding: 16px 30px; }
+.moonlight-page h2 { font-size: 24px; }
+.moonlight-page h3 { font-size: 18.67px; }
+.centre, .three { text-align: center; }
+.intro { max-width: 1280px; margin: 0 auto; padding: 32px 38px 48px; font-size: 17.33px; line-height: 1.8; text-align: center; }
+.next { background: #0a1030; color: #f6efe6; }
+.next .wrap { display: grid; grid-template-columns: 318fr 640fr; gap: 20px; padding-block: 8px; }
+.next img { display: block; width: 100%; }
+.next p { margin-bottom: 8px; line-height: 1.8; }
+.next .label { margin: 8px 0 0; color: var(--gold); font: 700 13.33px/2.2 var(--menu); text-transform: uppercase; }
+.next h2 { margin-bottom: 14px; color: #fbeee2; font: 400 40px/1.3 var(--moonlight); }
+.next .when { font-weight: 700; }
+.next a { color: #f0cd8b; }
+.beige { background: #f6f3ee; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 16px 8px 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-block: 8px 20px; }
+.two > div { padding: 8px 8px 0; }
+.two h2 { margin-bottom: 8px; }
+.two p { margin-bottom: 8px; line-height: 1.8; }
+.two img { display: block; width: 100%; }
+figcaption { padding-top: 12px; color: #444; font-size: 13.33px; text-align: center; }
+.past h2 { padding: 0 8px 16px; }
+.session { display: grid; grid-template-columns: 153fr 467fr 318fr; gap: 20px; align-items: start; padding: 16px 0; border-top: 2px solid #ddd; }
+.session img { display: block; width: 100%; }
+.session h3 { margin: 6px 0 4px; }
+.session p { margin-bottom: 4px; }
+.session .date { color: #444; }
+
+/* ---------- Anthologies ---------- */
+.covers { margin-top: 56px; background: linear-gradient(rgb(60, 66, 82), rgb(40, 44, 55)); }
+.covers img { display: block; width: 480px; margin: auto; }
+.anthologies { padding: 20px 30px 60px; line-height: 1.56; }
+.anthologies > p { padding: 0 8px 4px; }
+.anthologies section { padding: 16px 8px 14px; border-bottom: 1px solid #666; }
+.anthologies section:last-child { border: 0; }
+.anthologies h2 { margin-bottom: 2px; font-size: 17.33px; }
+.anthologies h3 { margin: 10px 0 2px; font: italic 700 16px/1.5 var(--body); }
+.anthologies p { margin-bottom: 3px; }
+.anthologies .dot { margin: 0 4px; }
+.anthologies ul { margin: 4px 0 6px; padding-left: 20px; }
+.anthologies li { padding: 2px 0; }
+summary { display: inline-flex; align-items: center; gap: 9px; padding: 5px 8px 5px 0; list-style: none; color: var(--link); font-weight: 700; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: currentColor; transition: transform .15s; }
+details[open] > summary::after { transform: rotate(90deg); }
+summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 800px) {
+  .site-header { padding: 0 16px; }
+  .menu-button { display: block; }
+  .site-header nav { display: none; position: absolute; top: 56px; left: 0; right: 0; max-height: calc(100vh - 56px); overflow: auto; padding: 8px 16px 16px; background: inherit; }
+  .site-header.open nav { display: block; }
+  .site-header nav > ul { display: block; }
+  .site-header nav a { padding: 10px 0; }
+  .has-years > a::after { display: none; }
+  .has-years ul { position: static; display: flex; flex-wrap: wrap; width: auto; padding: 0 !important; background: none; color: inherit; box-shadow: none; visibility: visible; opacity: 1; }
+  .site-header .has-years ul a { padding: 10px 22px 10px 0; }
+
+  .hero { height: 250px; padding: 56px 16px 0; background-position: 50%; }
+  .hero h1 { font-size: 56px; }
+  .hero.moonlight { height: 280px; padding: 56px 16px 0; }
+  .hero.moonlight h1 { font-size: 50px; line-height: 1.1; }
+  .hero.moonlight p { margin-top: 12px; font-size: 24px; }
+
+  .text { padding: 0 16px 40px; }
+  .events, .wrap { padding-inline: 16px; }
+  .event, .next .wrap, .two, .three { grid-template-columns: 1fr; }
+  .event { gap: 0; }
+  .event h2 { margin-top: 14px; }
+  .event.no-poster, .two > div, .past h2 { padding-inline: 0; }
+  .text p, .event p { hyphens: auto; }
+  .text .years { font-size: 17px; word-spacing: 0; hyphens: none; }
+  .stars { margin: 28px 0; }
+  .intro { padding: 24px 16px 32px; }
+  .session { grid-template-columns: 110px 1fr; gap: 16px; }
+  .session img:last-child { grid-column: 1 / -1; }
+  .anthologies { padding: 14px 8px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
